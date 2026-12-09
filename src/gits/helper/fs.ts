@@ -15,8 +15,10 @@ try {
 // Try to load native OtaHotUpdate module for better performance
 let OtaHotUpdateNative: any = null;
 try {
-  const { NativeModules } = require('react-native');
-  OtaHotUpdateNative = NativeModules.OtaHotUpdate;
+  // No destructuring: on web, babel-plugin-react-native-web rewrites a destructured
+  // require('react-native') and Metro's inlineRequires pass then fails with
+  // 'Duplicate declaration "NativeModules"'.
+  OtaHotUpdateNative = require('react-native').NativeModules.OtaHotUpdate;
 } catch (e) {
   // Native module not available, will fallback to RNFS
 }
